@@ -1,0 +1,44 @@
+DAY2: 27DEC
+Question1: 189. Rotate Array
+class Solution {
+    public void rotate(int[] nums, int k) {
+        int n = nums.length;
+        k=k%n;
+        for(int i=0;i<n/2;i++){
+            int temp = nums[n-i-1];
+            nums[n-i-1] = nums[i];
+            nums[i] = temp;
+        }
+        for(int i=0;i<k/2;i++){
+            int temp = nums[k-i-1];
+            nums[k-i-1] = nums[i];
+            nums[i] = temp;
+        }
+        int j=n-1;
+        for(int i=k;i<j;i++,j--){
+            int temp = nums[i];
+            nums[i] = nums[j];
+            nums[j] = temp;
+        }
+    }
+}
+
+
+Question2: 53. Maximum Subarray
+class Solution {
+    public int maxSubArray(int[] nums) {
+        int max=nums[0];
+        int sum=0;
+        int n = nums.length;
+
+        for(int i=0;i<n;i++){
+            sum+=nums[i];
+            max=  Math.max(sum,max);
+            if(sum<0){
+                sum=0;
+            }
+        }
+        return max;
+
+    }
+}
