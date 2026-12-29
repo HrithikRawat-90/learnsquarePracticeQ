@@ -144,3 +144,29 @@ class Solution {
         return head;
     }
 }
+
+Question6: 160. Intersection of Two Linked Lists
+
+solution:
+/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode(int x) {
+ *         val = x;
+ *         next = null;
+ *     }
+ * }
+ */
+public class Solution {
+    public ListNode getIntersectionNode(ListNode headA, ListNode headB) {
+        ListNode modiji = headA;
+        ListNode rahulBhai= headB;
+        while(modiji!=rahulBhai){
+            modiji=(modiji==null)?headA:modiji.next;
+            rahulBhai=(rahulBhai==null)?headB:rahulBhai.next;
+        }
+        return modiji;
+    }
+}
