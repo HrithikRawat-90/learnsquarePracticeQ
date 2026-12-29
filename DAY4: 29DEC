@@ -170,3 +170,26 @@ public class Solution {
         return modiji;
     }
 }
+
+Question7: 160. Intersection of Two Linked Lists
+Solution:
+class Solution {
+    public ListNode deleteDuplicates(ListNode head) {
+        if (head == null) return null;
+        ListNode temp= head.next;
+        ListNode prev= head;
+
+        while(temp!=null ){
+            if(temp.val==prev.val){
+                temp= temp.next;
+                continue;
+            }
+            prev.next=temp;
+            prev=temp;
+            temp=temp.next;
+        }
+        prev.next=null;
+        return head;
+
+    }
+}
