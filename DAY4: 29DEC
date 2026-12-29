@@ -193,3 +193,52 @@ class Solution {
 
     }
 }
+
+Question8: 83. Remove Duplicates from Sorted List
+Solution:
+class Solution {
+    public ListNode deleteDuplicates(ListNode head) {
+        if (head == null) return null;
+        ListNode temp= head.next;
+        ListNode prev= head;
+
+        while(temp!=null ){
+            if(temp.val==prev.val){
+                temp= temp.next;
+                continue;
+            }
+            prev.next=temp;
+            prev=temp;
+            temp=temp.next;
+        }
+        prev.next=null;
+        return head;
+
+    }
+}
+
+Question9: 82. Remove Duplicates from Sorted List II
+Solution:
+class Solution {
+    public ListNode deleteDuplicates(ListNode head) {
+        ListNode dummy = new ListNode(-1);
+        dummy.next = head;
+
+        ListNode prev = dummy;
+
+        while(head!=null){
+            if(head.next!=null&&head.val==head.next.val){
+                while(head.next!=null&&head.val==head.next.val){
+                    head= head.next;
+                }
+                prev.next=head.next;
+            }
+            else{
+                prev=prev.next;
+            }
+            head=head.next;
+
+        }
+        return dummy.next;
+    }
+}
