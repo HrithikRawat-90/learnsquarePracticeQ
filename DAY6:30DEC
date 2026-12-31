@@ -141,3 +141,23 @@ class Solution {
         return st.pop();
     }
 }
+
+Question6: 739. Daily Temperatures
+
+Solution:
+class Solution {
+    public int[] dailyTemperatures(int[] temp) {
+        int[] result = new int[temp.length];
+        Stack<Integer> st = new Stack<>();
+
+        for (int i = 0; i < temp.length; i++) {
+            while (!st.isEmpty() && temp[i] > temp[st.peek()]) {
+                int prev_index = st.pop();
+                result[prev_index] = i - prev_index;
+            }
+            st.push(i);
+        }
+
+        return result;
+    }
+}
